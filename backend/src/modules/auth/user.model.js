@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const UaerSchema = new mongoose.Schema({
+const userSchema = new mongoose.Schema({
      fullName:
      {
         type:String,
@@ -27,7 +27,7 @@ const UaerSchema = new mongoose.Schema({
      profession:{
         type:String,
         enum:['Student', 'Job-holder','business','Others'],
-        default:'other'
+        default:'others'
      },
      institutionOrCompany:
      {
@@ -39,6 +39,32 @@ const UaerSchema = new mongoose.Schema({
          type:String,
          enum:['male','female','any'],
          default:'any'
+     },
+     preferredArea:{
+      type:String,
+      default:""
+     },
+     budgetMin:{
+      type:Number,
+      min:0,
+      default:0
+     },
+      budgetMax:{
+      type:Number,
+      min:0,
+      default:0
+     },
+     role:{
+      type:String,
+      enum:['user','admin'],
+      default:'user'
+     },
+     verified:{
+      type:Boolean,
+      default:false
      }
 
-})
+},
+{timestamps:true}
+)
+export default mongoose.model("User",userSchema)

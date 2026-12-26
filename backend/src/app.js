@@ -3,7 +3,8 @@ import cors from "cors"
 import helmet from "helmet"
 import morgan from "morgan"
 import rateLimit  from "express-rate-limit"
-
+import { errorMiddleware } from "./middlewares/error.middleware.js"
+import authRoute from "./modules/auth/auth.route.js"
 const app = express()
 app.use (helmet())
 app.use(cors({
@@ -18,4 +19,7 @@ app.get('/', (req,res) =>{
         message:"rentspace server is running "
     })
 })
+app.use('/api/auth' , authRoute)  
+app.use(errorMiddleware)
+
 export default app;
