@@ -1,56 +1,7 @@
 import mongoose from "mongoose";
 
 const listingSchema = new mongoose.Schema({
-  
-
-    propertyType: {
-      type: String,
-      enum: ["Apartment", "House", "Room", "Commercial"],
-      required: true
-    },
-
-    
-    bedrooms: {
-      type: Number,
-      required: true
-    },
-
-    bathrooms: {
-      type: Number,
-      required: true
-    },
-
-    area: {
-      type: Number,
-      required: true
-    },
-
-    address: {
-      type: String,
-      required: true
-    },
-
-    city: {
-      type: String,
-      required: true
-    },
-
-    images: {
-      type: [String],
-      default: []
-    },
-
-    amenities: {
-      type: [String],
-      default: []
-    },
-
-    available: {
-      type: Boolean,
-      default: true
-    },
-
-    owner: {
+   owner: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true
@@ -92,7 +43,7 @@ const listingSchema = new mongoose.Schema({
       ],
       index:true
     },
-    distric: {
+    district: {
       type: String,
       required: true,
       index:true
@@ -104,8 +55,17 @@ const listingSchema = new mongoose.Schema({
     },
      adressdetails: {
       type: String,
-      required: true,
       default:""
+    },
+    serviceCherge:{
+      type:Number,
+      min:0,
+      default:0
+    },
+    utilityCherge:{
+      type:Number,
+      min:0,
+      default:0
     },
     houserules:{
         type:String,
@@ -125,6 +85,17 @@ const listingSchema = new mongoose.Schema({
       type:Boolean,
       default: true
     },
+    status:{
+      type:String,
+      enum:[ 
+        'available',
+        'pending-visit',
+        'booked',
+        'reneted-out'
+      ],
+      index:true
+
+    }
 
 
 
@@ -133,4 +104,5 @@ const listingSchema = new mongoose.Schema({
 },
 {timestamps:true}
 )
-listingSchema.index({})
+listingSchema.index({district:1 , area:1, category:1, status:1})
+export default mongoose('listing', listingSchema)

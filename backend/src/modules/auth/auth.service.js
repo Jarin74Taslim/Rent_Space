@@ -46,7 +46,7 @@ export const LoginUserService = async ({ email, password }) => {
     
   
   const signToken = id =>{
-    jwt.sign({id},process.env.JWT_SECRET,{
+    return jwt.sign({id},process.env.JWT_SECRET,{
       expiresIn:process.env.JWT_EXPIRED || "7d"
     })
   }
