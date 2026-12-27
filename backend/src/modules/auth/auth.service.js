@@ -41,9 +41,7 @@ export const LoginUserService = async ({ email, password }) => {
     };
 };
 
-    
-  }
-    
+
   
   const signToken = id =>{
     return jwt.sign({id},process.env.JWT_SECRET,{

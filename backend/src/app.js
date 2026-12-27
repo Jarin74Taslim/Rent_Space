@@ -19,7 +19,7 @@ app.get('/', (req,res) =>{
         message:"rentspace server is running "
     })
 })
-app.use('/api/auth' , authRoute)  
+app.use('/api/auth', authRoute)  
 app.use(errorMiddleware)
 
 export default app;
